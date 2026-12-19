@@ -1,6 +1,5 @@
 #pragma once
 #include <iostream>
-#include <cstdlib>
 
 class board
 {
@@ -9,66 +8,54 @@ class board
 
     public:
 
-        char brd[18][38];
+        char grid[8][8];
 
         board(){
             player_id = 0;
-            init_board(*brd);
+            init_board();
         }
 
         board(int id):player_id(id){
-            init_board(*brd);
+            init_board();
         }
 
         void board_write(){
 
-            std::system("clear");
+            char row = 'A';
+            //std::system("clear");
+            std::cout << "    1   2   3   4   5   6   7   8  " << std::endl;
+            std::cout << "  +---+---+---+---+---+---+---+---+" << std::endl;
 
-            for (size_t j = 0; j < 18; j++){
-                for (size_t i = 0; i < 36; i++)
+            for (size_t i = 0; i < 8; i++){
+
+                std::cout << row + i << " | ";
+
+                for (size_t j = 0; j < 8; j++)
                 {
-                    std::cout << brd[j][i];
+                    std::cout << grid[i][j] << " | ";
+                    
                 }
-                std::cout << "\n";
+                std::cout << "  +---+---+---+---+---+---+---+---+" << std::endl;
             }
         }
 
-        void init_board(char *brd){
-                brd = {
-                {"    1   2   3   4   5   6   7   8  "},
-                {"  +---+---+---+---+---+---+---+---+"},
-                {"A |   |   |   |   |   |   |   |   |"},
-                {"  +---+---+---+---+---+---+---+---+"},
-                {"B |   |   |   |   |   |   |   |   |"},
-                {"  +---+---+---+---+---+---+---+---+"},
-                {"C |   |   |   |   |   |   |   |   |"},
-                {"  +---+---+---+---+---+---+---+---+"},
-                {"D |   |   |   |   |   |   |   |   |"},
-                {"  +---+---+---+---+---+---+---+---+"},
-                {"E |   |   |   |   |   |   |   |   |"},
-                {"  +---+---+---+---+---+---+---+---+"},
-                {"F |   |   |   |   |   |   |   |   |"},
-                {"  +---+---+---+---+---+---+---+---+"},
-                {"G |   |   |   |   |   |   |   |   |"},
-                {"  +---+---+---+---+---+---+---+---+"},
-                {"H |   |   |   |   |   |   |   |   |"},
-                {"  +---+---+---+---+---+---+---+---+"}
-            };
+        void init_board(){
+            for (size_t i = 0; i < 8; i++){
+             for (size_t j = 0; i < 8; j++){
+                grid[i][j] = ' ';
+             }
+                
+            }
         }
 
         void shot(int row,int column){
-        
-            row = row*4;
-            column = column*2;
-
-            brd[column][row] = 'x';
+    
+            grid[column][row] = 'x';
         }
 
         void get_cordinate(char cordinates[2]){
             int row = cordinates[0] - 64;
             int col = cordinates[1] - 48;
-            std::cout << row << std::endl;
-            std::cout << col << std::endl;
             shot(row,col);
         }
 };
