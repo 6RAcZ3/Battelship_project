@@ -2,6 +2,7 @@
 #include <string>
 #include "../include/board.hpp"
 #include "../include/game.hpp"
+volatile bool GAME_FLAG = 0;
 
 void menu(){
 
@@ -18,10 +19,7 @@ void menu(){
     {
         case 1:{
 
-            board b1(1);
-            b1.get_cordinate();
-            b1.shot();
-            b1.board_write();
+            GAME_FLAG = 1;
             break;
         }
         case 2:{
@@ -44,7 +42,6 @@ void menu(){
             std::cout << "PRESS ENTER TO BACK TO THE MENU";
             std::cin >> opt;
             std::system("clear");
-            menu();
             break;
         }
         case 3:
@@ -53,7 +50,6 @@ void menu(){
         default:
             std::system("clear");
             std::cout << "Wrong option, try again. \n \n";
-            menu();
             break;
     }
     
@@ -62,8 +58,21 @@ void menu(){
 
 int main(){
 
+    board b1(1);
 
-    menu();
+    while (1)
+    {
+        if (GAME_FLAG){
+            b1.get_cordinate();
+            b1.shot();
+            b1.board_write();
+        }
+        else{
+            menu();
+        }
+        
+    }
+    
     
     
     return 0;
