@@ -60,7 +60,7 @@ class board
 
         void get_cordinate(){
             
-            char cordinates[2];
+            char cordinates[3];
 
             while (1)
             {
