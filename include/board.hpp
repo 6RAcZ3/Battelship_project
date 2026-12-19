@@ -7,8 +7,34 @@ class board
     private:
         unsigned int player_id;
 
-        void init_board(){
-                static const char *brd[18][38] = {
+    public:
+
+        char brd[18][38];
+
+        board(){
+            player_id = 0;
+            init_board(*brd);
+        }
+
+        board(int id):player_id(id){
+            init_board(*brd);
+        }
+
+        void board_write(){
+
+            std::system("clear");
+
+            for (size_t j = 0; j < 18; j++){
+                for (size_t i = 0; i < 36; i++)
+                {
+                    std::cout << brd[j][i];
+                }
+                std::cout << "\n";
+            }
+        }
+
+        void init_board(char *brd){
+                brd = {
                 {"    1   2   3   4   5   6   7   8  "},
                 {"  +---+---+---+---+---+---+---+---+"},
                 {"A |   |   |   |   |   |   |   |   |"},
@@ -28,31 +54,6 @@ class board
                 {"H |   |   |   |   |   |   |   |   |"},
                 {"  +---+---+---+---+---+---+---+---+"}
             };
-        }
-    public:
-
-        char brd [18][38];
-
-        board(){
-            player_id = 0;
-            init_board();
-        }
-
-        board(int id):player_id(id){
-            init_board();
-        }
-
-        void board_write(){
-
-            std::system("clear");
-
-            for (size_t j = 0; j < 18; j++){
-                for (size_t i = 0; i < 36; i++)
-                {
-                    std::cout << brd[j][i];
-                }
-                std::cout << "\n";
-            }
         }
 
         void shot(int row,int column){
