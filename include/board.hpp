@@ -22,26 +22,27 @@ class board
         void board_write(){
 
             char row = 'A';
-            //std::system("clear");
+            std::system("clear");
             std::cout << "    1   2   3   4   5   6   7   8  " << std::endl;
             std::cout << "  +---+---+---+---+---+---+---+---+" << std::endl;
 
             for (size_t i = 0; i < 8; i++){
 
-                std::cout << row + i << " | ";
+                row += i;
+                std::cout << row << " | ";
 
                 for (size_t j = 0; j < 8; j++)
                 {
                     std::cout << grid[i][j] << " | ";
                     
                 }
-                std::cout << "  +---+---+---+---+---+---+---+---+" << std::endl;
+                std::cout << "\n  +---+---+---+---+---+---+---+---+" << std::endl;
             }
         }
 
         void init_board(){
             for (size_t i = 0; i < 8; i++){
-             for (size_t j = 0; i < 8; j++){
+             for (size_t j = 0; j < 8; j++){
                 grid[i][j] = ' ';
              }
                 
