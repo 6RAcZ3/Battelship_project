@@ -1,10 +1,17 @@
 #pragma once
 #include <iostream>
 
+// x - miss
+// # - shooted 
+// O - ship
+// $ - shooted in your ship
 class board
 {
     private:
         unsigned int player_id;
+        unsigned int hp = 16;
+        unsigned int row;
+        unsigned int col;
 
     public:
 
@@ -21,15 +28,12 @@ class board
 
         void board_write(){
 
-            char row = 'A';
             std::system("clear");
             std::cout << "    1   2   3   4   5   6   7   8  " << std::endl;
             std::cout << "  +---+---+---+---+---+---+---+---+" << std::endl;
 
             for (size_t i = 0; i < 8; i++){
-
-                row += i;
-                std::cout << row << " | ";
+                std::cout << static_cast<char>('A' + i) << " | ";
 
                 for (size_t j = 0; j < 8; j++)
                 {
@@ -49,15 +53,30 @@ class board
             }
         }
 
-        void shot(int row,int column){
+        void shot(){
     
-            grid[column][row] = 'x';
+            grid[col][row] = 'O';
         }
 
-        void get_cordinate(char cordinates[2]){
-            int row = cordinates[0] - 64;
-            int col = cordinates[1] - 48;
-            shot(row,col);
+        void get_cordinate(){
+            
+            char cordinates[2];
+
+            while (1)
+            {
+                std::cout << "Enter codrinates [ex: A1]: " ;
+                std::cin >> cordinates;
+
+                col = toupper(cordinates[0]) - 65;
+                row = cordinates[1] - 49;
+
+                if ((row >= 0 && row <= 7) || (col <= 0 && col <= 7))
+                {
+                    break;
+                }
+
+                std::cout << "\n Wrong data pleas try again. \n";
+            }
         }
 };
 
