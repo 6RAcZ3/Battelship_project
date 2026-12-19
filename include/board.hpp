@@ -70,7 +70,7 @@ class board
                 col = toupper(cordinates[0]) - 65;
                 row = cordinates[1] - 49;
 
-                if ((row >= 0 && row <= 7) || (col <= 0 && col <= 7))
+                if ((row >= 0 && row <= 7) || (col >= 0 && col <= 7))
                 {
                     break;
                 }
