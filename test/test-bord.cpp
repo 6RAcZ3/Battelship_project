@@ -19,6 +19,9 @@ void menu(){
         case 1:{
 
             board b1(1);
+            b1.get_cordinate();
+            b1.shot();
+            b1.board_write();
             break;
         }
         case 2:{
