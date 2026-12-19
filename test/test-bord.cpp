@@ -9,18 +9,19 @@ void menu(){
     std::cout << "============================ \n";
     std::cout << "1. PLAY \n";
     std::cout << "2. INTRODUCTION \n";
-    std::cout << "3. EXIT";
+    std::cout << "3. EXIT \n";
     std::cout << "============================ \n";
     std::cin >> opt;
     std::system("clear");
 
     switch (opt)
     {
-        case 1:
+        case 1:{
 
             board b1(1);
             break;
-        case 2:
+        }
+        case 2:{
 
             std::cout << "Game has basic rulse of battelship paper game \n";
             std::cout << "============================ \n";
@@ -40,14 +41,16 @@ void menu(){
             std::cout << "PRESS ENTER TO BACK TO THE MENU";
             std::cin >> opt;
             std::system("clear");
+            menu();
             break;
+        }
         case 3:
-
             return;
             break;
         default:
             std::system("clear");
             std::cout << "Wrong option, try again. \n \n";
+            menu();
             break;
     }
     
