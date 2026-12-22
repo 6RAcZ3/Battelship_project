@@ -59,14 +59,14 @@ class board
 
                 if (col + ship_size > 8) return false;
 
-                for (size_t i = 0; i < 3; i++){
+                for (size_t i = -1; i < 2; i++){
                     
-                    if ((row -1 + i > -1) && (row -1 + i < 9)){
+                    if ((row + i > -1) && (row + i < 9)){
 
-                        for (size_t j = 0; i < ship_size + 2; j++){
+                        for (size_t j = -1; j < ship_size + 1; j++){
 
-                            if ((row -1 + j > -1) && (row -1 + j < 9) ){
-                                if(grid[row -1 + i][col -1 + j] != ' ') return false;
+                            if ((col + j > -1) && (col + j < 8) ){
+                                if(grid[row + i][col + j] != ' ') return false;
                             }
                         }    
                     }
@@ -76,14 +76,14 @@ class board
                 
                 if (row + ship_size > 8) return false;
 
-                for (size_t i = 0; i < 3; i++){
+                for (size_t i = -1; i < 3; i++){
                     
-                    if ((row -1 + i > -1) && (row -1 + i < 9)){
+                    if ((row + i > -1) && (row + i < 8)){
 
-                        for (size_t j = 0; i < ship_size+2; j++){
+                        for (size_t j = -1; j < ship_size + 1; j++){
 
-                            if ((col -1 + j > -1) && (col -1 + j < 9)){
-                                if(grid[row -1 + j][col -1 + i] != ' ') return false;
+                            if ((col + j > -1) && (col + j < 9)){
+                                if(grid[row + j][col + i] != ' ') return false;
                             }
                         }    
                     }
@@ -111,15 +111,12 @@ class board
 
                     if (hp < 4){
                         ship_size = 4;
-                        hp += 4;
                     }
                     else if (hp < 10){
                         ship_size = 3;
-                        hp += 3;
                     }
                     else{
                         ship_size = 2;
-                        hp += 2;
                     }
 
                     if (check_board_placment(position, ship_size)){
@@ -130,13 +127,13 @@ class board
                         }
                         else if(position == 'V'){
                             for (size_t i = 0; i < ship_size; i++){
-                                grid[row+i][col] = 'O';
+                                grid[row + i][col] = 'O';
                             }
                         }
+                        hp += ship_size;
                     }
                     else{
                         std::cout << "Ships can't touch. \n";
-                        ship_size -= ship_size;
                     }
                 }
                 else{
@@ -156,7 +153,7 @@ class board
             {
                 get_cordinate('s');
                 if (grid[col][row] == 'O'){
-                    grid[col][row] == '#';
+                    grid[col][row] = '#';
                 }
                 else{
                     grid[col][row] = 'x';
