@@ -55,7 +55,7 @@ int main(){
     {
         if (GAME_FLAG){
 
-            //b1.place_ship();
+            b1.place_ship();
             b1.shot(2);
             b1.board_write();
         }

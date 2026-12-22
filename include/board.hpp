@@ -55,26 +55,9 @@ class board
         bool check_board_placment(char pos, int ship_size){
 
             
-            if (pos == 'H'){
+            if (pos == 'V'){
 
                 if (col + ship_size > 8) return false;
-
-                for (size_t i = 0; i < 3; i++){
-                    
-                    if ((row -1 + i > -1) && (row -1 + i < 9)){
-
-                        for (size_t j = 0; i < ship_size+2; j++){
-
-                            if ((col -1 + j > -1) && (col -1 + j < 9) ){
-                                if(grid[row -1 + i][col -1 + j] != ' ') return false;
-                            }
-                        }    
-                    }
-                }
-                
-            }else if (pos == 'V'){
-                
-                if (row + ship_size > 8) return false;
 
                 for (size_t i = 0; i < 3; i++){
                     
@@ -82,8 +65,25 @@ class board
 
                         for (size_t j = 0; i < ship_size+2; j++){
 
-                            if ((row -1 + j > -1) && (row -1 + j < 9)){
-                                if(grid[row -1 + j][col -1 + i] != ' ') return false;
+                            if ((row -1 + j > -1) && (row -1 + j < 9) ){
+                                if(grid[col -1 + i][row -1 + j] != ' ') return false;
+                            }
+                        }    
+                    }
+                }
+                
+            }else if (pos == 'H'){
+                
+                if (row + ship_size > 8) return false;
+
+                for (size_t i = 0; i < 3; i++){
+                    
+                    if ((row -1 + i > -1) && (row -1 + i < 9)){
+
+                        for (size_t j = 0; i < ship_size+2; j++){
+
+                            if ((col -1 + j > -1) && (col -1 + j < 9)){
+                                if(grid[col -1 + j][row -1 + i] != ' ') return false;
                             }
                         }    
                     }
@@ -103,7 +103,7 @@ class board
 
                 if (hp < 16){
                     
-                    std::cout << "Enter location of your ship (oredr: 1x4-size, 2x3-size, 3x2-size \n)";
+                    std::cout << "Enter location of your ship (oredr: 1x4-size, 2x3-size, 3x2-size) \n";
                     get_cordinate('p');
                     char position = get_postion();
 
@@ -125,14 +125,17 @@ class board
                     if (check_board_placment(position, ship_size)){
                         if (position == 'H'){
                             for (size_t i = 0; i < ship_size; i++){
-                                grid[row][col + i] = 'O';
+                                grid[col][row + i] = 'O';
                             }
                         }
                         else if(position == 'V'){
                             for (size_t i = 0; i < ship_size; i++){
-                                grid[row+1][col] = 'O';
+                                grid[col+i][row] = 'O';
                             }
                         }
+                    }
+                    else{
+                        ship_size -= ship_size;
                     }
                 }
                 else{
@@ -172,7 +175,7 @@ class board
                 col = toupper(cordinates[0]) - 65;
                 row = cordinates[1] - 49;
 
-                if ((row >= 0 && row <= 7) || (col >= 0 && col <= 7))
+                if ((row >= 0 && row <= 7) && (col >= 0 && col <= 7))
                 {
                     if (option == 'p')
                     {
@@ -206,7 +209,7 @@ class board
                 std::cout << "Enter position vertical/horizontal [V/H]: " ;
                 std::cin >> pos;
 
-                col = toupper(pos[0]);
+                pos[0] = toupper(pos[0]);
 
                 if (pos[0] == 'V' || pos[0]== 'H')
                 {
