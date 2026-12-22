@@ -1,4 +1,4 @@
 #pragma once
 #include "board.hpp"
 
-bool GAME_FLAG = 0;
+bool GAME_FLAG = false;

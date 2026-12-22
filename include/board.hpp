@@ -1,6 +1,5 @@
 #pragma once
 #include <iostream>
-#include "game.hpp"
 // x - miss
 // # - shooted 
 // O - ship
@@ -9,9 +8,9 @@ class board
 {
     private:
         unsigned int player_id;
-        unsigned int hp = 0;
-        unsigned int row;
-        unsigned int col;
+        int hp = 0;
+        int row = -1;
+        int col = -1;
 
     public:
 
@@ -53,6 +52,49 @@ class board
             }
         }
 
+        bool check_board_placment(char pos, int ship_size){
+
+            
+            if (pos == 'H'){
+
+                if (col + ship_size > 8) return false;
+
+                for (size_t i = 0; i < 3; i++){
+                    
+                    if ((row -1 + i > -1) && (row -1 + i < 9)){
+
+                        for (size_t j = 0; i < ship_size+2; j++){
+
+                            if ((col -1 + j > -1) && (col -1 + j < 9) ){
+                                if(grid[row -1 + i][col -1 + j] != ' ') return false;
+                            }
+                        }    
+                    }
+                }
+                
+            }else if (pos == 'V'){
+                
+                if (row + ship_size > 8) return false;
+
+                for (size_t i = 0; i < 3; i++){
+                    
+                    if ((col -1 + i > -1) && (col -1 + i < 9)){
+
+                        for (size_t j = 0; i < ship_size+2; j++){
+
+                            if ((row -1 + j > -1) && (row -1 + j < 9)){
+                                if(grid[row -1 + j][col -1 + i] != ' ') return false;
+                            }
+                        }    
+                    }
+                }
+            }else {
+                return false;
+            }
+            
+            return true;
+        }
+
         void place_ship(){
             while (1)
             {
@@ -65,12 +107,33 @@ class board
                     get_cordinate('p');
                     char position = get_postion();
 
-                    if (check_board_placment())
-                    {
-                        //petla do kladzenia stakow
+                    int ship_size = 0;
+
+                    if (hp < 4){
+                        ship_size = 4;
+                        hp += 4;
                     }
-                    
-                    
+                    else if (hp < 10){
+                        ship_size = 3;
+                        hp += 3;
+                    }
+                    else{
+                        ship_size = 2;
+                        hp += 2;
+                    }
+
+                    if (check_board_placment(position, ship_size)){
+                        if (position == 'H'){
+                            for (size_t i = 0; i < ship_size; i++){
+                                grid[row][col + i] = 'O';
+                            }
+                        }
+                        else if(position == 'V'){
+                            for (size_t i = 0; i < ship_size; i++){
+                                grid[row+1][col] = 'O';
+                            }
+                        }
+                    }
                 }
                 else{
                     board_write();
@@ -82,12 +145,13 @@ class board
             }  
         }
 
+
         void shot(int id){
     
             if (id != player_id)
             {
                 get_cordinate('s');
-                if (grid[col][row] == '0'){
+                if (grid[col][row] == 'O'){
                     grid[col][row] == '#';
                 }
                 else{
@@ -110,7 +174,7 @@ class board
 
                 if ((row >= 0 && row <= 7) || (col >= 0 && col <= 7))
                 {
-                    if (option = 'p')
+                    if (option == 'p')
                     {
                         if (grid[col][row] == ' ')
                         {
@@ -118,7 +182,7 @@ class board
                         }
                         
                     }
-                    else if (option = 's')
+                    else if (option == 's')
                     {
                         if (grid[col][row] == ' ' || grid[col][row] == 'O')
                         {
