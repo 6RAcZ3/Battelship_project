@@ -28,11 +28,11 @@ class board
         void board_write(){
 
             std::system("clear");
-            std::cout << "    1   2   3   4   5   6   7   8  " << std::endl;
+            std::cout << "    A   B   C   D   E   F   G   H  " << std::endl;
             std::cout << "  +---+---+---+---+---+---+---+---+" << std::endl;
 
             for (size_t i = 0; i < 8; i++){
-                std::cout << static_cast<char>('A' + i) << " | ";
+                std::cout << static_cast<char>('1' + i) << " | ";
 
                 for (size_t j = 0; j < 8; j++)
                 {
@@ -55,24 +55,24 @@ class board
         bool check_board_placment(char pos, int ship_size){
 
             
-            if (pos == 'V'){
+            if (pos == 'H'){
 
                 if (col + ship_size > 8) return false;
 
                 for (size_t i = 0; i < 3; i++){
                     
-                    if ((col -1 + i > -1) && (col -1 + i < 9)){
+                    if ((row -1 + i > -1) && (row -1 + i < 9)){
 
-                        for (size_t j = 0; i < ship_size+2; j++){
+                        for (size_t j = 0; i < ship_size + 2; j++){
 
                             if ((row -1 + j > -1) && (row -1 + j < 9) ){
-                                if(grid[col -1 + i][row -1 + j] != ' ') return false;
+                                if(grid[row -1 + i][col -1 + j] != ' ') return false;
                             }
                         }    
                     }
                 }
                 
-            }else if (pos == 'H'){
+            }else if (pos == 'V'){
                 
                 if (row + ship_size > 8) return false;
 
@@ -83,7 +83,7 @@ class board
                         for (size_t j = 0; i < ship_size+2; j++){
 
                             if ((col -1 + j > -1) && (col -1 + j < 9)){
-                                if(grid[col -1 + j][row -1 + i] != ' ') return false;
+                                if(grid[row -1 + j][col -1 + i] != ' ') return false;
                             }
                         }    
                     }
@@ -125,16 +125,17 @@ class board
                     if (check_board_placment(position, ship_size)){
                         if (position == 'H'){
                             for (size_t i = 0; i < ship_size; i++){
-                                grid[col][row + i] = 'O';
+                                grid[row][col + i] = 'O';
                             }
                         }
                         else if(position == 'V'){
                             for (size_t i = 0; i < ship_size; i++){
-                                grid[col+i][row] = 'O';
+                                grid[row+i][col] = 'O';
                             }
                         }
                     }
                     else{
+                        std::cout << "Ships can't touch. \n";
                         ship_size -= ship_size;
                     }
                 }
@@ -179,7 +180,7 @@ class board
                 {
                     if (option == 'p')
                     {
-                        if (grid[col][row] == ' ')
+                        if (grid[row][col] == ' ')
                         {
                             break;
                         }
@@ -187,7 +188,7 @@ class board
                     }
                     else if (option == 's')
                     {
-                        if (grid[col][row] == ' ' || grid[col][row] == 'O')
+                        if (grid[row][col] == ' ' || grid[row][col] == 'O')
                         {
                             break;
                         }
@@ -202,7 +203,7 @@ class board
 
         char get_postion(){
             
-            char pos[2];
+            char pos[2] = "x";
 
             while (1)
             {

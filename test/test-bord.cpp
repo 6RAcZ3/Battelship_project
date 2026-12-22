@@ -50,7 +50,7 @@ void menu(){
 int main(){
 
     board b1(1);
-     menu();
+    menu();
     while (1)
     {
         if (GAME_FLAG){
