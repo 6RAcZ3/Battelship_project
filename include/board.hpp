@@ -148,11 +148,11 @@ class board
 
 
         void shot(){
-
+            board_write();
             get_cordinate('s');
             if (grid[row][col] == ' ' || grid[row][col] == 'O'){
                 
-                con_send(hp, row, col, grid);
+                con_send(&hp, &row, &col, grid);
             }else{
 
                 std::cout << "Wrong point. \n";

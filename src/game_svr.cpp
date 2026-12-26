@@ -11,9 +11,24 @@ void menu();
 
 int main(){
 
+    std::srand(static_cast<unsigned int>(time(nullptr)));
     svr_setup();
     menu();
     
+    while (1)
+    {
+        if( client_fd != -1){
+            board serwer(rand() % 1000 + 1);
+            serwer.place_ship();
+
+            while (1)
+            {
+                if(END_FLAG) break;
+                serwer.shot();
+            }
+        }
+    }
+
     return 0;
 }
 

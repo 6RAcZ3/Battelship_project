@@ -45,7 +45,7 @@ void cliv_setup(int argc, char* argv[]){
     freeaddrinfo(res);
 }
 
-void cliv_send(int *p_hp, int *p_row, int *p_col, char p_grid[8][8]){
+void con_send(int *p_hp, int *p_row, int *p_col, char p_grid[8][8]){
 
     S_PACKET packet{};
     packet.hp = htonl(static_cast<uint8_t>(*p_hp));
