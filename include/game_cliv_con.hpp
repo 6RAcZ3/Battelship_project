@@ -15,6 +15,15 @@ int sock_fd = -1;
 addrinfo *res = nullptr;
 constexpr int PORT = 8080;
 constexpr int BUFFER_SIZE = 1024;
+struct S_PACKET
+{
+    uint8_t hp;
+    uint8_t row;
+    uint8_t col;
+    bool end = 0;
+    char grid[8][8];
+};
+
 
 void con_setup(int argc, char* argv[]){
     addrinfo hitnts{};
@@ -36,11 +45,20 @@ void con_setup(int argc, char* argv[]){
     freeaddrinfo(res);
 }
 
-int con_send(int *p_hp, int *p_row, int *p_col, char *p_grid[8][8]){
+void con_send(int *p_hp, int *p_row, int *p_col, char p_grid[8][8]){
 
-    send(sock_fd , p_hp , sizeof(p_hp), 0);
-    send(sock_fd , p_row , sizeof(p_row), 0);
-    send(sock_fd , p_col , sizeof(p_col), 0);
+    S_PACKET packet{};
+    packet.hp = htonl(static_cast<uint8_t>(*p_hp));
+    packet.row = htonl(static_cast<uint8_t>(*p_row));
+    packet.col = htonl(static_cast<uint8_t>(*p_col));
+    
+    for (size_t i = 0; i < 8; i++){
+        for (size_t j = 0; i < 8; j++){
+            packet.grid[i][j] = p_grid[i][j];
+        }
+    }
+
+    send(sock_fd, &packet, sizeof(packet), 0);
 }
 
 void con_close(){

@@ -4,7 +4,7 @@
 #include <ctime>
 #include <unistd.h>
 #include "../include/board.hpp"
-#include "../include/game_con.hpp"
+#include "../include/game_cliv_con.hpp"
 
 void menu();
 
@@ -22,8 +22,8 @@ int main(int argc, char* argv[]){
 
             std::cout << "Looking for oponnents...\n";
             
-            if (PARTY_FLAG){
-                PARTY_FLAG = false;
+            if (sock_fd != -1){
+                
                 board player(rand() % 1000 + 1);
                 player.place_ship();
                 
