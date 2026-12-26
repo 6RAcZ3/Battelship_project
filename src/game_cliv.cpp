@@ -14,7 +14,7 @@ int main(int argc, char* argv[]){
 
     std::srand(static_cast<unsigned int>(time(nullptr)));
     menu();
-    if (GAME_FLAG) con_setup(argc , argv);
+    if (GAME_FLAG) cliv_setup(argc , argv);
 
     while (1)
     {
@@ -85,7 +85,7 @@ void menu(){
         std::system("clear");
         menu();
     }else if (opt == "3"){
-        con_close();
+        cliv_close();
         return;
     }else{
 

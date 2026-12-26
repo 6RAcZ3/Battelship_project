@@ -8,7 +8,7 @@
 #include <string>
 
 bool GAME_FLAG = false;
-bool PARTY_FLAG = false;
+//bool PARTY_FLAG = false;
 bool END_FLAG = false;
 
 int sock_fd = -1;
@@ -25,7 +25,7 @@ struct S_PACKET
 };
 
 
-void con_setup(int argc, char* argv[]){
+void cliv_setup(int argc, char* argv[]){
     addrinfo hitnts{};
     hitnts.ai_family = AF_INET;
     hitnts.ai_socktype = SOCK_STREAM;
@@ -45,7 +45,7 @@ void con_setup(int argc, char* argv[]){
     freeaddrinfo(res);
 }
 
-void con_send(int *p_hp, int *p_row, int *p_col, char p_grid[8][8]){
+void cliv_send(int *p_hp, int *p_row, int *p_col, char p_grid[8][8]){
 
     S_PACKET packet{};
     packet.hp = htonl(static_cast<uint8_t>(*p_hp));
@@ -61,7 +61,7 @@ void con_send(int *p_hp, int *p_row, int *p_col, char p_grid[8][8]){
     send(sock_fd, &packet, sizeof(packet), 0);
 }
 
-void con_close(){
+void cliv_close(){
     freeaddrinfo(res);
     close(sock_fd);
 }
