@@ -13,7 +13,7 @@ class board
         int col = -1;
 
     public:
-
+        
         char grid[8][8];
 
         board(){
@@ -54,7 +54,6 @@ class board
 
         bool check_board_placment(char pos, int ship_size){
 
-            
             if (pos == 'H'){
 
                 if (col + ship_size > 8) return false;
@@ -148,16 +147,16 @@ class board
         }
 
 
-        void shot(int id){
-    
-            if (id != player_id)
-            {
-                get_cordinate('s');
-                if (grid[row][col] == ' ' || grid[row][col] == 'O')
-                {
-                       
-                }
+        void shot(){
+
+            get_cordinate('s');
+            if (grid[row][col] == ' ' || grid[row][col] == 'O'){
                 
+                con_send(hp, row, col, grid);
+            }else{
+
+                std::cout << "Wrong point. \n";
+                shot();
             }
         }
 

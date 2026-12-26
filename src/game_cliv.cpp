@@ -1,8 +1,54 @@
 #include <iostream>
 #include <string>
-#include <string.h>
+#include <cstdlib>
+#include <ctime>
+#include <unistd.h>
 #include "../include/board.hpp"
-#include "../include/game.hpp"
+#include "../include/game_con.hpp"
+
+void menu();
+
+int main(int argc, char* argv[]){
+
+    int timeout = 0;
+
+    std::srand(static_cast<unsigned int>(time(nullptr)));
+    menu();
+    if (GAME_FLAG) con_setup(argc , argv);
+
+    while (1)
+    {
+        if (GAME_FLAG){
+
+            std::cout << "Looking for oponnents...\n";
+            
+            if (PARTY_FLAG){
+                PARTY_FLAG = false;
+                board player(rand() % 1000 + 1);
+                player.place_ship();
+                
+                while (1)
+                {
+                    if(END_FLAG) break;
+                    player.shot();
+                }
+            }
+
+            sleep(10);
+            if (++timeout > 6){
+                system("clear");
+                std::cout << "Not founded oponetns.";
+                break;
+            }
+
+            if(END_FLAG) break;
+        }
+    }
+    
+
+    
+    return 0;
+}
 
 void menu(){
 
@@ -17,6 +63,7 @@ void menu(){
 
     if(opt == "1"){
             GAME_FLAG = 1;
+            std::system("clear");
     }else if (opt == "2"){
 
         std::cout << "Game has basic rulse of battelship paper game \n";
@@ -38,6 +85,7 @@ void menu(){
         std::system("clear");
         menu();
     }else if (opt == "3"){
+        con_close();
         return;
     }else{
 
@@ -45,24 +93,4 @@ void menu(){
         std::cout << "Wrong option, try again. \n \n";
         menu();
     }
-}
-
-int main(){
-
-    board b1(1);
-    menu();
-    while (1)
-    {
-        if (GAME_FLAG){
-
-            b1.place_ship();
-            b1.shot(2);
-            b1.board_write();
-        }
-        
-    }
-    
-    
-    
-    return 0;
 }

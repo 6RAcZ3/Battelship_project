@@ -24,8 +24,8 @@ int main(){
     int client_fd = accept(server_fd, nullptr, nullptr);
 
     char buffer[BUFFER_SIZE];
-    size_t n = 0;
-    while ((n = recv(client_fd, buffer, sizeof(buffer) - 1, 0)) > 0){
+    size_t n = recv(client_fd, buffer, sizeof(buffer) - 1, 0);
+    while (n > 0){
         buffer[n] = '\0';
         std::cout << buffer;
         send(client_fd, buffer, n, 0);
